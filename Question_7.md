@@ -90,6 +90,9 @@ Here's the screenshot of the test image and the decoded image.
 ![Question_7](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_7_Test_Image.PNG)
 ![Question_7](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_7_decoded_image.PNG)
 
+Here's the link to code
+
+
 #### IX. References
 
 Class Notes
