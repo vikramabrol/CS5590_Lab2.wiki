@@ -47,7 +47,7 @@ encoded_dimension = 64
 encoded_image = layers.Input(shape=(encoded_dimension,))
 ```
 * Keras models are applied
-* Decoding model is applied on lower dimensional image back to it's original size of 784.
+
 ```
 # adding multiple hidden layers
 encoded_layer = Dense(encoded_dimension, activation='relu', input_shape=(dimData,))(input_image)
@@ -62,6 +62,16 @@ model_encode.summary()
 model_autoencode = models.Model(input_image, decoded_layer)
 print("Summary of Auto-encoding model \n")
 model_autoencode.summary()
+# Applying autoencoding layer to the input image
+model_decode = models.Model(encoded_image, model_autoencode.layers[-1](encoded_image))
+print("Summary of Decoding model \n")
+model_decode.summary()
+
+adadelta = keras.optimizers.Adadelta(lr=1.0, rho=0.95)
+
+model_autoencode.compile(optimizer=adadelta, loss='binary_crossentropy', metrics=['accuracy'])
+history = model_autoencode.fit(train_data, train_data, batch_size=256, epochs=60, verbose=1,
+                   validation_data=(test_data, test_data))
 ```
 
 #### V. Datasets (if applicable)
