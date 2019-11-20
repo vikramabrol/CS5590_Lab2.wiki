@@ -48,6 +48,21 @@ encoded_image = layers.Input(shape=(encoded_dimension,))
 ```
 * Keras models are applied
 * Decoding model is applied on lower dimensional image back to it's original size of 784.
+```
+# adding multiple hidden layers
+encoded_layer = Dense(encoded_dimension, activation='relu', input_shape=(dimData,))(input_image)
+decoded_layer = Dense(dimData, activation='relu', input_shape=(dimData,))(encoded_layer)
+
+# Encode model
+model_encode = models.Model(input_image, encoded_layer)
+print("Summary of Encoding model \n")
+model_encode.summary()
+
+# Autoencode model
+model_autoencode = models.Model(input_image, decoded_layer)
+print("Summary of Auto-encoding model \n")
+model_autoencode.summary()
+```
 
 #### V. Datasets (if applicable)
 MNIST dataset of 28 by 28 images.
