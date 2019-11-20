@@ -89,7 +89,9 @@ Auto-encoding is applied to MNIST image dataset, a particular image is encoded a
 Here's the screenshot of the test image and the decoded image.
 ![Question_7](https://github.com/vikramabrol/CS5590_LAB2/blob/master/Screenshots/Question_7/Question_7_Test_Image.PNG)
 ![Question_7](https://github.com/vikramabrol/CS5590_LAB2/blob/master/Screenshots/Question_7/Question_7_decoded_image.PNG)
+
 #### IX. References
 
 Class Notes
+https://towardsdatascience.com/how-to-generate-new-data-in-machine-learning-with-vae-variational-autoencoder-applied-to-mnist-ca68591acdcf
 
