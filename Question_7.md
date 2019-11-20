@@ -78,26 +78,13 @@ history = model_autoencode.fit(train_data, train_data, batch_size=256, epochs=60
 MNIST dataset of 28 by 28 images.
 
 #### VI. Parameters
-Input string
-```# Program to find the longest substring without repeating characters
-string_input = input("Enter a string containing the word python: ")
-list_string = list(string_input)
-
-# print(list_string)
-
-# initiate an empty list that will be used to get unique list
-unique_string_list = []
-for i in list_string:
-    if i not in unique_string_list:
-        unique_string_list.append(i)
-print(''.join(unique_string_list))
-```
+MNIST dataset of 28 x 28 images
 
 #### VII. Evaluation & Discussion
-This could have been achieved by using string manipulation but this method seems to get the job done as well.
+Model is evaluated and a model validation loss of about 11% is achieved. We tried different number of layers, different learning rates and different optimizers which achieve varying level of accuracy. However, we achieved the lower validation loss with current set of parameters.
 
 #### VIII. Conclusion
-Unique set of characters are returned from an input string.
+Auto-encoding is applied to MNIST image dataset, a particular image is encoded and then decoded. Here are the screenshots.
 
 Here's the screenshot of the execution.
 ![Question_1](https://github.com/vikramabrol/CS5590_LAB1/blob/master/Screenshots/Question_1/Question_1%20execution.PNG)
