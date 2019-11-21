@@ -36,8 +36,6 @@ scaler.fit(X_train)
 x_train_scale = scaler.transform(X_train)
 x_test_scale = scaler.transform(X_test)
 ```
-* Images are normalized on a scale of 0 to 1.
-```
 * We implement the sequential model with multiple hidden layers and a final connected output.
 ```
 model = Sequential()
