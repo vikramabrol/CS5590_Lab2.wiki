@@ -83,8 +83,8 @@ activation function = relu
 
 Validation loss of about 15% is achieved and validation accuracy of about 86%. Here are the screenshots
 ![TensorBoard1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Tensor2.PNG)
-![Loss_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Loss_Comparison1.png)
-![Accuracy_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Accuracy_Comparison1.png)
+![Loss_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Loss_Comparison_2.png)
+![Accuracy_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Accuracy_Comparison_2.png)
 
 #### VII. Evaluation & Discussion
 Model is evaluated and a model validation loss of about 11% is achieved. We tried different number of layers, different learning rates and different optimizers which achieve varying level of accuracy. However, we achieved the lower validation loss with current set of parameters.
