@@ -75,16 +75,25 @@ Validation loss of about 11% is achieved and validation accuracy of about 86%. H
 ![Loss_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Loss_Comparison.png)
 ![Accuracy_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Accuracy_Comparison.png)
 
-
 Learning Rate = 0.002
 batch_size = 16
 optimizer = adam
 activation function = relu
 
-Validation loss of about 15% is achieved and validation accuracy of about 86%. Here are the screenshots
+Validation loss of about 15% is achieved and validation accuracy of about 80%. Here are the screenshots
 ![TensorBoard1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Tensor2.PNG)
 ![Loss_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Loss_Comparison_2.png)
 ![Accuracy_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Accuracy_Comparison_2.png)
+
+Learning Rate = 0.002
+batch_size = 8
+optimizer = rmsprop
+activation function = sigmoid
+
+Validation loss of about 12% is achieved and validation accuracy of about 82%. Here are the screenshots
+![TensorBoard1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Tensor3.PNG)
+![Loss_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Loss_Comparison_3.png)
+![Accuracy_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Accuracy_Comparison_3.png)
 
 #### VII. Evaluation & Discussion
 Model is evaluated and a model validation loss of about 11% is achieved. We tried different number of layers, different learning rates and different optimizers which achieve varying level of accuracy. However, we achieved the lower validation loss with current set of parameters.
