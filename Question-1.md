@@ -96,14 +96,15 @@ Validation loss of about 12% is achieved and validation accuracy of about 82%. H
 ![Accuracy_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Accuracy_Comparison_3.png)
 
 #### VII. Evaluation & Discussion
-Model is evaluated and a model validation loss of about 11% is achieved. We tried different number of layers, different learning rates and different optimizers which achieve varying level of accuracy. However, we achieved the lower validation loss with current set of parameters.
+Model is evaluated and a model validation loss of about 11% is achieved with sgd optimizer and learning rate of 0.001. We tried different number of layers, different learning rates and different optimizers which achieve varying level of accuracy. However, we achieved the lower validation loss with batch size of 8, sgd optimizer, relu activation function and 100 epochs. We tried multiple datasets but this one seemed to be a good fit for regression analysis.
 
 #### VIII. Conclusion
 
-Here's the screenshot of the test image and the decoded image.
+A regression analysis using Keras libraries is performed on heart rate uci dataset. A validation accuracy of 86% is achieved. Here are the screenshots of the code.
 
-Here's the link to code
-[Question_7](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Python%20Code/Question_1.py)
+![Ques1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Question_1exe1.PNG)
+![Ques1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Question_1exe2.png)
+![Ques1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Question_1exe3.png)
 
 #### IX. References
 
