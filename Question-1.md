@@ -103,8 +103,8 @@ Model is evaluated and a model validation loss of about 11% is achieved with sgd
 A regression analysis using Keras libraries is performed on heart rate uci dataset. A validation accuracy of 86% is achieved. Here are the screenshots of the code.
 
 ![Ques1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Question_1exe1.PNG)
-![Ques1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Question_1exe2.png)
-![Ques1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Question_1exe3.png)
+![Ques1_a](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Question_1exe2.PNG)
+![Ques1_b](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Question_1exe3.PNG)
 
 #### IX. References
 
