@@ -40,52 +40,79 @@ sentences_test = df_test.Phrase
 # Splitting data into train and validation
 X_train, X_val, y_train, y_val = train_test_split(sentences_train, y_train, test_size=0.2, random_state=1000)
 ```
+* We tokenize the phrases, find maximum length of the words and pad our X and Y train sequences up to the maximum length.
+```
+
+# tokenizing data
+tokenizer = Tokenizer(num_words=1000)
+tokenizer.fit_on_texts(X_train.values)
+vocab_size = len(tokenizer.word_index) + 1
+
+# Embedding
+max_review_len = max([len(s.split()) for s in X_train.values])
+print(max_review_len)
+vocab_size = len(tokenizer.word_index) + 1
+X_train = tokenizer.texts_to_sequences(X_train)
+X_val = tokenizer.texts_to_sequences(X_val)
+X_test = tokenizer.texts_to_sequences(sentences_test)
+
+X_train = sequence.pad_sequences(X_train, maxlen=max_review_len)
+X_val = sequence.pad_sequences(X_val, maxlen=max_review_len)
+X_test = sequence.pad_sequences(X_test, maxlen=max_review_len)
+```
+
+* A sequential model is implemented along with word embedding and multiple 1D convolution neural network layers.
+```
+# Number of features
+# print(input_dim)
+model = Sequential()
+# Add Embedding
+model.add(Embedding(vocab_size, 32, input_length=max_review_len))
+model.add(Conv1D(filters=128, kernel_size=3, padding='same', activation='relu'))
+model.add(MaxPooling1D(pool_size=2))
+model.add(Dropout(0.2))
+model.add(Conv1D(filters=64, kernel_size=3, padding='same', activation='relu'))
+model.add(MaxPooling1D(pool_size=2))
+model.add(Conv1D(filters=32, kernel_size=3, padding='same', activation='relu'))
+model.add(MaxPooling1D(pool_size=2))
+model.add(Flatten())
+```
+* A final connected layer of 5 outputs is added (0, 1, 2, 3, 4 for sentiment labels). Model is compiled and fit, validation loss and accuracy are observed.
+```
+# Output
+model.add(Dense(5, activation='softmax'))
+lrate = 0.01
+epochs = 25
+decay = lrate/epochs
+sgd = SGD(lr=lrate, momentum=0.9, decay=decay, nesterov=False)
+adam = keras.optimizers.Nadam(lr=0.001, beta_1=0.9, beta_2=0.999, epsilon=1e-08, schedule_decay=0.004)
+model.compile(loss='categorical_crossentropy', optimizer=adam, metrics=['accuracy'])
+history = model.fit(X_train, y_train, epochs=epochs, verbose=True, validation_data=(X_val, y_val), batch_size=256)
+```
 
 #### V. Datasets (if applicable)
 [dataset](https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews/data)
 
 #### VI. Parameters
 
-Learning Rate = 0.001
-batch_size = 8
-optimizer = sgd
-activation function = relu
-
-Validation loss of about 11% is achieved and validation accuracy of about 86%. Here are the screenshots
-![TensorBoard1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Tensor1.PNG)
-![Loss_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Loss_Comparison.png)
-![Accuracy_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Accuracy_Comparison.png)
-
-Learning Rate = 0.002
-batch_size = 16
+Learning Rate = 0.01
+batch_size = 256
 optimizer = adam
 activation function = relu
-
-Validation loss of about 15% is achieved and validation accuracy of about 80%. Here are the screenshots
-![TensorBoard1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Tensor2.PNG)
-![Loss_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Loss_Comparison_2.png)
-![Accuracy_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Accuracy_Comparison_2.png)
-
-Learning Rate = 0.002
-batch_size = 8
-optimizer = rmsprop
-activation function = sigmoid
-
-Validation loss of about 12% is achieved and validation accuracy of about 82%. Here are the screenshots
-![TensorBoard1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Tensor3.PNG)
-![Loss_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Loss_Comparison_3.png)
-![Accuracy_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Accuracy_Comparison_3.png)
+epochs = 25
+Validation loss of about 96% is observed with a gain of about 10% after training. Validation accuracy of about 63% is achieved. Here are the screenshots
+![4_Validation](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/4_Validation.PNG)
 
 #### VII. Evaluation & Discussion
-Model is evaluated and a model validation loss of about 11% is achieved with sgd optimizer and learning rate of 0.001. We tried different number of layers, different learning rates and different optimizers which achieve varying level of accuracy. However, we achieved the lower validation loss with batch size of 8, sgd optimizer, relu activation function and 100 epochs. We tried multiple datasets but this one seemed to be a good fit for regression analysis.
+A text classification model is evaluated using CNN on a movie review dataset. We tried different number of layers, different learning rates and different optimizers which achieve varying level of accuracy. However, we achieved the lower validation loss with batch size of 256, adam optimizer, relu activation function and 25 epochs. We tried multiple variables for this method and struggled quite a bit in coming up with validation losses that trended lower. There seems to be more of a trial and error when it comes to try to achieve higher accuracy on validation dataset and we didn't observe a sure shot way of achieving this but a rather more vague idea of how to approach this.
 
 #### VIII. Conclusion
 
-A regression analysis using Keras libraries is performed on heart rate uci dataset. A validation accuracy of 86% is achieved. Here are the screenshots of the code.
+A convolution neural network text classification using Keras libraries is performed on a movie review dataset. A validation accuracy of 63% is achieved. Here are the screenshots of the code.
 
-![Ques1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Question_1exe1.PNG)
-![Ques1_a](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Question_1exe2.PNG)
-![Ques1_b](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_1/Question_1exe3.PNG)
+![Ques3](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Question_3exe1.PNG)
+![Ques3_a](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Question_3exe2.PNG)
+![Ques3_b](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Question_3exe3.PNG)
 
 #### IX. References
 
