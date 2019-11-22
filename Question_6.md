@@ -46,7 +46,7 @@ activation function = relu
 epochs = 25
 
 #### VII. Evaluation & Discussion
-A text classification model is evaluated using CNN and LSTM on a movie review dataset. We tried different number of layers, different learning rates and different optimizers which achieve varying level of accuracy. However, we achieved the lower validation loss with batch size of 256, adam optimizer, relu activation function and 25 epochs on both methods. We tried multiple variables and struggled quite a bit in coming up with validation losses that trended lower. The LSTM method seems to run a lot slower compared to CNN method which also achieves marginally better accuracy. We tried running the model for 50 or a 100 epochs at which point the validation accuracy starts to suffer. 
+A text classification model is evaluated using CNN and LSTM on a movie review dataset. We tried different number of layers, different learning rates and different optimizers which achieve varying level of accuracy. However, we achieved the lower validation loss with batch size of 256, adam optimizer, relu activation function and 25 epochs on both methods. We tried multiple variables and struggled quite a bit in coming up with validation losses that trended lower. The LSTM method seems to run a lot slower compared to CNN method which also achieves marginally better accuracy. We tried running the model for 50 or a 100 epochs at which point the validation accuracy starts to suffer which points to overfitting problem. 
 
 Here are results based off of 50 epochs, SGD optimizer and a batch size of 512.
 
