@@ -4,15 +4,15 @@
 
 #### I. Introduction
 
-In this program we implement text classification on the movie review dataset from [Kaggle](https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews/data) using Keras libraries and convolution neural network (CNN). Google colab was used to run the program faster.
+In this program we implement text classification on the movie review dataset from [Kaggle](https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews/data) using Keras libraries and Long Short Term memory (LSTM) model. Google colab was used to run the program faster.
 
 #### II. Objectives
 
-The objective of this program is to perform text classification on the movie review dataset using convolution neural network (CNN) and achieve high validation accuracy and low validation loss. The dataset is composed of two tab separated files, train.tsv for training data that includes phrases that we need to classify and sentiment labels that we need to predict. The second file is tab separated test.tsv that includes phrases that we can use to predict the sentiment.
+The objective of this program is to perform text classification on the movie review dataset using LSTM model and achieve high validation accuracy and low validation loss. The dataset is composed of two tab separated files, train.tsv for training data that includes phrases that we need to classify and sentiment labels that we need to predict. The second file is tab separated test.tsv that includes phrases that we can use to predict the sentiment.
 
 #### III. Approaches/Methods
 
-We'll use the Keras tensorflow libraries to model this method. We import the training and test data files, we'll take the training data and split it into training and validation sets. We tokenize and sequence pad the data. A sequential model of neural network is implemented on this dataset, word embedding is done up to the maximum length of the phrase. Since data is one-dimensional, multiple layers of 1D convolution neural networks are added to the network. A final connected layer of 5 outputs is added (0, 1, 2, 3, 4 for sentiment labels). Model is compiled and fit, validation loss and accuracy are observed. We were able to achieve about 62% of accuracy.
+We'll use the Keras tensorflow libraries to model this method. We import the training and test data files, we'll take the training data and split it into training and validation sets. We tokenize and sequence pad the data. A sequential model of neural network is implemented on this dataset, word embedding is done up to the maximum length of the phrase. LSTM layer is added which in turn consists of 4 interacting layers (3 sigmoid and 1 tanh). A dense hidden layer of neural network is added on top of this along with a dropout rate of 30%. A final connected layer of 5 outputs is added (0, 1, 2, 3, 4 for sentiment labels). Model is compiled and fit, validation loss and accuracy are observed. We were able to achieve about 62% of accuracy.
 
 #### IV. Workflow
 
@@ -61,21 +61,18 @@ X_val = sequence.pad_sequences(X_val, maxlen=max_review_len)
 X_test = sequence.pad_sequences(X_test, maxlen=max_review_len)
 ```
 
-* A sequential model is implemented along with word embedding and multiple 1D convolution neural network layers.
+* A sequential model is implemented along with word embedding and LSTM layer and a dense layer, also a drop out layer with 30%.
 ```
 # Number of features
 # print(input_dim)
 model = Sequential()
 # Add Embedding
-model.add(Embedding(vocab_size, 32, input_length=max_review_len))
-model.add(Conv1D(filters=128, kernel_size=3, padding='same', activation='relu'))
-model.add(MaxPooling1D(pool_size=2))
-model.add(Dropout(0.2))
-model.add(Conv1D(filters=64, kernel_size=3, padding='same', activation='relu'))
-model.add(MaxPooling1D(pool_size=2))
-model.add(Conv1D(filters=32, kernel_size=3, padding='same', activation='relu'))
-model.add(MaxPooling1D(pool_size=2))
-model.add(Flatten())
+model.add(Embedding(vocab_size, 100, input_length=max_review_len))
+model.add(LSTM(units=128, dropout=0.2, recurrent_dropout=0.2))
+model.add(Dropout(0.3))
+model.add(Dense(100, activation='relu', kernel_constraint=maxnorm(1)))
+model.add(Dropout(0.3))
+
 ```
 * A final connected layer of 5 outputs is added (0, 1, 2, 3, 4 for sentiment labels). Model is compiled and fit, validation loss and accuracy are observed.
 ```
@@ -95,24 +92,24 @@ history = model.fit(X_train, y_train, epochs=epochs, verbose=True, validation_da
 
 #### VI. Parameters
 
-Learning Rate = 0.01
+Learning Rate = 0.001
 batch_size = 256
 optimizer = adam
 activation function = relu
 epochs = 25
-Validation loss of about 96% is observed with a gain of about 10% after training. Validation accuracy of about 63% is achieved. Here are the screenshots
-![4_Validation](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/4_validation.PNG)
+Validation loss of about 96% is observed with a gain of about 10% after training. Validation accuracy of about 62% is achieved. Here are the screenshots
+![5_Validation](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_5/5_validation.PNG)
 
 #### VII. Evaluation & Discussion
-A text classification model is evaluated using CNN on a movie review dataset. We tried different number of layers, different learning rates and different optimizers which achieve varying level of accuracy. However, we achieved the lower validation loss with batch size of 256, adam optimizer, relu activation function and 25 epochs. We tried multiple variables for this method and struggled quite a bit in coming up with validation losses that trended lower. There seems to be more of a trial and error when it comes to try to achieve higher accuracy on validation dataset and we didn't observe a sure shot way of achieving this but a rather more vague idea of how to approach this.
+A text classification model is evaluated using LSTM on a movie review dataset. We tried different number of layers, different learning rates and different optimizers which achieve varying level of accuracy. However, we achieved the lower validation loss with batch size of 256, adam optimizer, relu activation function and 25 epochs. The performance is very similar to the model implementation using CNN but the loss is a little more using LSTM. Also, it seems to run for a much longer time than CNN.
 
 #### VIII. Conclusion
 
-A convolution neural network text classification using Keras libraries is performed on a movie review dataset. A validation accuracy of 63% is achieved. Here are the screenshots of the code.
+A LSTM text classification using Keras libraries is performed on a movie review dataset. A validation accuracy of about 62% is achieved. Here are the screenshots of the code.
 
-![Ques4](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/Question4_exe1.PNG)
-![Ques4_a](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/Question4_exe2.PNG)
-![Ques4_b](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/Question4_exe3.PNG)
+![Ques5](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_5/Question5_exe1.PNG)
+![Ques5_a](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_5/Question5_exe2.PNG)
+![Ques5_b](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_5/Question5_exe3.PNG)
 
 #### IX. References
 
