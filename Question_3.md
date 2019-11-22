@@ -4,62 +4,43 @@
 
 #### I. Introduction
 
-In this program we implement text classification on the movie review dataset from [Kaggle](https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews/data) using Keras libraries and convolution neural network (CNN).
+In this program we implement text classification on the movie review dataset from [Kaggle](https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews/data) using Keras libraries and convolution neural network (CNN). Google colab was used to run the program faster.
 
 #### II. Objectives
 
-This program implements regression analysis on heart disease uci dataset. The analysis is done on a subset (14) columns of this database. A sequential model is applied, multiple hidden dense layers are applied with varying arguments and a final dense layer with one output is observed. We try to train the model and predict target ([y]) values. Loss and accuracy are observed, arguments are changed and their effect on the regression model is to be observed.
+The objective of this program is to perform text classification on the movie review dataset using convolution neural network (CNN) and achieve high validation accuracy and low validation loss. The dataset is composed of two tab separated files, train.tsv for training data that includes phrases that we need to classify and sentiment labels that we need to predict. The second file is tab separated test.tsv that includes phrases that we can use to predict the sentiment.
 
 #### III. Approaches/Methods
 
-We'll use the Keras tensorflow libraries to model this method. We import the heart disease uci dataset into test and train data sets. Target column is characterized as y and everything else is separated into X data set. Test and train split is applied on the x and y. We apply keras sequential model library, dense network layers with multiple hidden layers is applied to the training data Model is run for 100 epochs which seem to attain a validation loss of about 12% is achieved.
+We'll use the Keras tensorflow libraries to model this method. We import the training and test data files, we'll take the training data and split it into training and validation sets. We tokenize and sequence pad the data. A sequential model of neural network is implemented on this dataset, word embedding is done up to the maximum length of the phrase. Since data is one-dimensional, multiple layers of 1D convolution neural networks are added to the network. A final connected layer of 5 outputs is added (0, 1, 2, 3, 4 for sentiment labels). Model is compiled and fit, validation loss and accuracy are observed. We were able to achieve about 62% of accuracy.
 
 #### IV. Workflow
 
 In this program, 
-* We import the heart disease UCI dataset. X and Y are selected and data is split into test and training data.
+
+* We import the training and test data files, we'll take the training data and split it into training and validation sets. X is the phrases column and y is the sentiment column. One hot encoding is performed on y. The X and y are used to split the dataset into training and validation datasets.
 
 ```
-df = pd.read_csv('heart.csv', encoding='latin-1')
+# from google.colab import files
+# uploaded = files.upload()
+
+df_train = pd.read_csv(io.BytesIO(uploaded['train.tsv']), encoding='latin-1', sep='\t')
+df_test = pd.read_csv(io.BytesIO(uploaded['test.tsv']), encoding='latin-1', sep='\t')
 
 # df = df.select_dtypes(include=[np.number]).interpolate().dropna()
-print(df.head())
-y = df.target.values
-x = df.drop(['target'], axis = 1)
+print(df_train.head())
+print(df_test.head())
 
-X_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.25, random_state=0)
-```
-* Data is scaled for a better fit
-```
-scaler = preprocessing.StandardScaler()
-scaler.fit(X_train)
-x_train_scale = scaler.transform(X_train)
-x_test_scale = scaler.transform(X_test)
-```
-* We implement the sequential model with multiple hidden layers and a final connected output.
-```
-model = Sequential()
-DROPOUT = 0.2
-#correct input_dim
-model.add(layers.Dense(16,input_dim=13, kernel_initializer='normal', activation='relu'))
-model.add(layers.Dense(32,input_dim=13, kernel_initializer='normal', activation='relu'))
-# model.add(layers.Dense(64,input_dim=13, kernel_regularizer=regularizers.l2(0.01)))
-model.add(Dropout(DROPOUT))
-#change the output to softmax
-model.add(layers.Dense(1))
-```
-* Model is compiled and fit. Loss and accuracy are plotted on tensorboard
-```
-sgd = SGD(lr=0.001, momentum=0.9, nesterov=False)
-adam = Nadam(lr=0.002, beta_1=0.9, beta_2=0.999, epsilon=1e-08, schedule_decay=0.004)
-model.compile(loss='mean_squared_error',optimizer=sgd,metrics=['acc'])
+sentences_train = df_train.Phrase
+y_train = df_train.Sentiment
+y_train = keras.utils.to_categorical(y_train.values)
+# test data tsv
+sentences_test = df_test.Phrase
 
-tensorboard = TensorBoard(log_dir=f".\logs\Tensors")
-history = model.fit(x_train_scale, y_train, epochs=100, verbose=True, validation_data=(x_test_scale, y_test), batch_size=8, callbacks=[tensorboard])
-
-[test_loss, test_acc] = model.evaluate(x_test_scale, y_test)
-print("Evaluation result on Test Data : Loss = {}, accuracy = {}".format(test_loss, test_acc))
+# Splitting data into train and validation
+X_train, X_val, y_train, y_val = train_test_split(sentences_train, y_train, test_size=0.2, random_state=1000)
 ```
+
 #### V. Datasets (if applicable)
 [dataset](https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews/data)
 
