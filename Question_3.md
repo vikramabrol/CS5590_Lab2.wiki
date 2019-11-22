@@ -110,9 +110,9 @@ A text classification model is evaluated using CNN on a movie review dataset. We
 
 A convolution neural network text classification using Keras libraries is performed on a movie review dataset. A validation accuracy of 63% is achieved. Here are the screenshots of the code.
 
-![Ques3](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/Question4_exe1.PNG)
-![Ques3_a](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/Question4_exe2.PNG)
-![Ques3_b](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Question4_exe3.PNG)
+![Ques4](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/Question4_exe1.PNG)
+![Ques4_a](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/Question4_exe2.PNG)
+![Ques4_b](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/Question4_exe3.PNG)
 
 #### IX. References
 
