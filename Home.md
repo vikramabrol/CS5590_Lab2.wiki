@@ -5,6 +5,12 @@
 
 Please note that the videos were recorded using the screen capture software [filmora](https://filmora.wondershare.com/screen-recorder/best-open-source-screen-recorders.html)
 
+[Question_1](https://github.com/vikramabrol/CS5590_Lab2/wiki/Question_1)
+
+[Source_Code,](https://github.com/vikramabrol/CS5590_Lab2/tree/master/Python%20Code/Question_1.py)
+[Screenshots,](https://github.com/vikramabrol/CS5590_Lab2/tree/master/Screenshots/Question_1)
+[Videos](https://github.com/vikramabrol/CS5590_LAB2/tree/master/Videos)
+***
 [Question_4](https://github.com/vikramabrol/CS5590_Lab2/wiki/Question_4)
 
 [Source_Code,](https://github.com/vikramabrol/CS5590_Lab2/tree/master/Python%20Code/Question_4.py)
@@ -16,6 +22,13 @@ Please note that the videos were recorded using the screen capture software [fil
 
 [Source_Code,](https://github.com/vikramabrol/CS5590_Lab2/tree/master/Python%20Code/Question_5.py)
 [Screenshots,](https://github.com/vikramabrol/CS5590_Lab2/tree/master/Screenshots/Question_5)
+[Videos](https://github.com/vikramabrol/CS5590_LAB2/tree/master/Videos)
+
+***
+[Question_6](https://github.com/vikramabrol/CS5590_Lab2/wiki/Question_6)
+
+[Source_Code,](https://github.com/vikramabrol/CS5590_Lab2/tree/master/Python%20Code/Question_6.py)
+[Screenshots,](https://github.com/vikramabrol/CS5590_Lab2/tree/master/Screenshots/Question_6)
 [Videos](https://github.com/vikramabrol/CS5590_LAB2/tree/master/Videos)
 
 ***
