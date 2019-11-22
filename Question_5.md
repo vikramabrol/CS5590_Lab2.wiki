@@ -86,6 +86,8 @@ adam = keras.optimizers.Nadam(lr=0.001, beta_1=0.9, beta_2=0.999, epsilon=1e-08,
 model.compile(loss='categorical_crossentropy', optimizer=adam, metrics=['accuracy'])
 history = model.fit(X_train, y_train, epochs=epochs, verbose=True, validation_data=(X_val, y_val), batch_size=256)
 ```
+* Here is the compiled model summary
+![Model](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_5/Model_Summary.PNG)
 
 #### V. Datasets (if applicable)
 [dataset](https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews/data)
