@@ -1,6 +1,6 @@
 # Lab Assignment 2
 
-## Question 3
+## Question 4
 
 #### I. Introduction
 
