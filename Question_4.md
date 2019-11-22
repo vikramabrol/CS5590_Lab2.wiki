@@ -97,7 +97,7 @@ history = model.fit(X_train, y_train, epochs=epochs, verbose=True, validation_da
 
 #### VI. Parameters
 
-Learning Rate = 0.01
+Learning Rate = 0.001
 batch_size = 256
 optimizer = adam
 activation function = relu
