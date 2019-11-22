@@ -1,10 +1,10 @@
 # Lab Assignment 2
 
-## Question 1
+## Question 3
 
 #### I. Introduction
 
-This program builds a linear regression model on a Kaggle [dataset](https://www.kaggle.com/ronitf/heart-disease-uci) using Keras. We tried multiple datasets but this seemed to work better with the heart rate dataset from question 2. Epoch loss and accuracy are plotted on TensorBoard. The learning rate, batch size, optimizer and activation functions are changed and resulting loss and accuracy are observed.
+In this program we implement text classification on the movie review dataset from [Kaggle](https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews/data) using Keras libraries and convolution neural network (CNN).
 
 #### II. Objectives
 
@@ -61,7 +61,7 @@ history = model.fit(x_train_scale, y_train, epochs=100, verbose=True, validation
 print("Evaluation result on Test Data : Loss = {}, accuracy = {}".format(test_loss, test_acc))
 ```
 #### V. Datasets (if applicable)
-[dataset](https://www.kaggle.com/ronitf/heart-disease-uci)
+[dataset](https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews/data)
 
 #### VI. Parameters
 
