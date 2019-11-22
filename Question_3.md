@@ -101,7 +101,7 @@ optimizer = adam
 activation function = relu
 epochs = 25
 Validation loss of about 96% is observed with a gain of about 10% after training. Validation accuracy of about 63% is achieved. Here are the screenshots
-![4_Validation](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/4_Validation.PNG)
+![4_Validation](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/4_validation.PNG)
 
 #### VII. Evaluation & Discussion
 A text classification model is evaluated using CNN on a movie review dataset. We tried different number of layers, different learning rates and different optimizers which achieve varying level of accuracy. However, we achieved the lower validation loss with batch size of 256, adam optimizer, relu activation function and 25 epochs. We tried multiple variables for this method and struggled quite a bit in coming up with validation losses that trended lower. There seems to be more of a trial and error when it comes to try to achieve higher accuracy on validation dataset and we didn't observe a sure shot way of achieving this but a rather more vague idea of how to approach this.
@@ -110,9 +110,9 @@ A text classification model is evaluated using CNN on a movie review dataset. We
 
 A convolution neural network text classification using Keras libraries is performed on a movie review dataset. A validation accuracy of 63% is achieved. Here are the screenshots of the code.
 
-![Ques3](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Question_3exe1.PNG)
-![Ques3_a](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Question_3exe2.PNG)
-![Ques3_b](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Question_3exe3.PNG)
+![Ques3](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/Question3_exe1.PNG)
+![Ques3_a](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Question3exe2.PNG)
+![Ques3_b](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Question3exe3.PNG)
 
 #### IX. References
 
