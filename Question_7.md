@@ -80,8 +80,8 @@ MNIST dataset of 28 by 28 images.
 #### VI. Parameters
 MNIST dataset of 28 x 28 images. Here are the data models summary
 
-![Question_7](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Model_Summary.PNG)
-![Question_7](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Model_Decode_Summary.PNG)
+![Question_7](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_7/Model_Summary.PNG)
+![Question_7](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_7/Model_Decode_Summary.PNG)
 
 #### VII. Evaluation & Discussion
 Model is evaluated and a model validation loss of about 11% is achieved. We tried different number of layers, different learning rates and different optimizers which achieve varying level of accuracy. However, we achieved the lower validation loss with current set of parameters.
