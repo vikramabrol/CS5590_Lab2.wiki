@@ -57,12 +57,12 @@ Training loss of about 1.04 and accuracy of about 0.59 is achieved. Validation l
 
 ##### LSTM
 
-Training loss of about 1.04 and accuracy of about 0.59 is achieved. Validation loss of about 1.05 is observed with a gain of about 15% after training. Validation accuracy of about 58% is achieved. Here are the screenshots
-![4_Validation](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_4/4_validation_50.PNG)
+Training loss of about 1.10 and accuracy of about 0.57 is achieved. Validation loss of about 1.10 is observed with a gain of about 15% after training. Validation accuracy of about 57% is achieved. Here are the screenshots
+![5_Validation](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_5/5_validation_50.PNG)
 
 #### VIII. Conclusion
 
-Even though the validation accuracy of the two methods is similar, it takes a lot more time to run the LSTM model and it has lower training accuracy. If time resources were a concern and training accuracy was of higher priority, CNN model should be picked.
+CNN method seems to perform slightly better than LSTM model for text classification. Even though the validation accuracy of the two methods is similar, it takes a lot more time to run the LSTM model and it has lower training accuracy. If time resources were a concern and training accuracy was of higher priority, CNN model should be picked.
 
 #### IX. References
 
