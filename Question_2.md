@@ -2,7 +2,7 @@
 
 **II. Objectives**
 
-**III. Approaches/Methods***
+**III. Approaches/Methods**
 
 **IV. Workflow**
 
