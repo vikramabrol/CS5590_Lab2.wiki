@@ -8,14 +8,26 @@ The objective for this question is to identify the image belongs to it specific 
 
 **III. Approaches/Methods**
 
-We used Keras 
+We used Keras to process the image and identify the image from the dataset. In this dataset, there are 10 different species of data. The 
 
 **IV. Workflow**
 
+This is a big dataset. It use a long time to process the image and running the epochs. Even reduce the revolution of the image, it still take a long time to train the model. For this model, it needs to be done with data pre-processing for the image. 
+
+Then, we use image generator to set the size of the image. 
+
+Creating layer for the model.
+
 **V. Datasets (if applicable)**
+
+Dataset is from Kaggle and there is close 1400 images in the dataset. 
 
 **VI. Parameters**
 
+Epochs 
+
 **VII. Evaluation & Discussion**
+
+In this question, it is a huge image sets to process. It took long time to process and has many pre-processing for the image in order to capture the image clearer. The accuracy level of this classification is 
 
 **VIII. Conclusion**
