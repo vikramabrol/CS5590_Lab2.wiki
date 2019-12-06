@@ -14,17 +14,22 @@ The method we used in this dataset is logistic regression model. We have target 
 
 In this question, we import the data set into data frame and assign 'Target' as Y variable and the rest as X variable. After that, we check if there is null. Moreover, we normalize the Y variable to conduct a logistic regression. 
 
+Split train and test data with 20% of test data. 
+
+Then created few layers for the model with activation 'sigmoid' and 'softmax'. 
+
 **V. Datasets (if applicable)**
 
 Same as question 1.
 
 **VI. Parameters**
-In creating the network, there are few layers in the model creation. The learning rate = 0.001, batch size = 10 and optimizer = Adam. 
+In creating the network, there are few layers in the model creation. The learning rate = 0.001, batch size = 10 and optimizer = Adam. We run this with epochs=200
 
 
 
 **VII. Evaluation & Discussion**
 
-The result has show in tensorboard for the loss and accuracy value. At the same time, the result show that this model has 85% of accuracy. 
+The result has show in tensorboard for the loss and accuracy value. At the same time, the result show that this model has 86% of accuracy. 
 
 **VIII. Conclusion**
+In conclusion, the 
