@@ -19,7 +19,9 @@ In this question, we import the data set into data frame and assign 'Target' as 
 Same as question 1.
 
 **VI. Parameters**
-In creating the network, there are few layers in the model creation. 
+In creating the network, there are few layers in the model creation. The learning rate = 0.001, batch size = 10 and optimizer = Adam. 
+
+
 
 **VII. Evaluation & Discussion**
 
