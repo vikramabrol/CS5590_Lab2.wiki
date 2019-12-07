@@ -8,7 +8,7 @@ We have apply the same dataset on question 1 as well. However, applying logistic
 
 **III. Approaches/Methods**
 
-The method we used in this dataset is logistic regression model. We have target as Y variable, which is belongs to categorical variable. Hence, we need to normalize the categorical data. After that, we will split the data into train and test data. Next we will create network for the model. This is the 
+The method we used in this dataset is logistic regression model. We have target as Y variable, which is belongs to categorical variable. Hence, we need to normalize the categorical data. After that, we will split the data into train and test data. Next we will create network for the model. This is the *
 
 **IV. Workflow**
 
@@ -25,7 +25,7 @@ Same as question 1.
 **VI. Parameters**
 In creating the network, there are few layers in the model creation. The learning rate = 0.001, batch size = 10 and optimizer = Adam. We run this with epochs=200
 
-
+For the different hyperparameter, which activation= relu, batch size= 5 and optimizer= ?. This has show the accuracy with ??
 
 **VII. Evaluation & Discussion**
 
