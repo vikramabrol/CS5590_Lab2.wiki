@@ -30,6 +30,8 @@ We run 20 epochs, learning rate=0.0001, batch size=128, activation= relu and 2 d
 
 In this question, it is a huge image sets to process. It took long time to process and has many pre-processing for the image in order to capture the image clearer. The accuracy level of this classification is **
 
+Confusion matrix also created to show the accuracy in different species.
+
 **VIII. Conclusion**
 
 This question is a big project, it takes a long time to process and with the alternative method to run it, which is Google Colab, the program could not process for the dataset, even reduce the size of the image. After searching on web for a week, it still could not find a good way, unless we only using 3 species to do the classification, reduce the number of images in order to do it. However, after running in the local machine, the result has showed the accuracy. **
