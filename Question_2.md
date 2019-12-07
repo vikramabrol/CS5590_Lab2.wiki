@@ -97,7 +97,9 @@ Model 2:
 Accuracy: 52.46%
 Test  loss: 69.27749465723507
 ```
-![TensorBoard1](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_2/Q2_loss.PNG)
+![TensorBoard](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_2/Q2_loss.PNG)
+![TensorBoard](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_2/Q2_accuracy.PNG)
+
 
 **VIII. Conclusion**
 In conclusion, the sigmoid show a better accuracy compare to 
