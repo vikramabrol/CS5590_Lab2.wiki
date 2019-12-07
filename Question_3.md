@@ -16,7 +16,60 @@ This is a big dataset. It use a long time to process the image and running the e
 
 Then, we use image generator to set the size of the image. 
 
+```
+cols = ['Label','Latin Name', 'Common Name','Train Images', 'Validation Images']
+df = pd.read_csv("monkey_labels.txt", names=cols, skiprows=1)
+print(df)
+
+df = df['Common Name']
+print(df)
+
+height=150
+width=150
+channels=3
+batch_size=128
+seed=1337
+
+train_dir = Path('training/training')
+test_dir = Path('validation/validation')
+
+# Training generator
+train_datagen = ImageDataGenerator(rotation_range = 30
+                                   ,rescale=1. / 255,
+                                   shear_range=0.2,
+                                   zoom_range=0.2,
+                                   horizontal_flip=True)
+train_generator = train_datagen.flow_from_directory(train_dir,
+                                                    target_size=(height,width),
+                                                    batch_size=batch_size,
+                                                    seed=seed,
+                                                    class_mode='categorical')
+
+# Test generator
+test_datagen = ImageDataGenerator(rescale=1./255)
+test_generator = test_datagen.flow_from_directory(test_dir,
+                                                  target_size=(height,width),
+                                                  batch_size=batch_size,
+                                                  seed=seed,
+                                                  class_mode='categorical')
+
+train_num = train_generator.samples
+validation_num = test_generator.samples
+```
 Creating layer for the model.
+```
+model = Sequential()
+model.add(Conv2D(32, kernel_size=(3, 3),activation='relu',input_shape=(150,150,3)))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(Flatten())
+model.add(Dense(512,activation='relu'))
+model.add(Dropout(0.5))
+model.add(Dense(256,activation='relu'))
+model.add(Dense(10, activation='softmax'))
+
+model.compile(Adam(lr=0.0001),loss="categorical_crossentropy", metrics=["accuracy"])
+
+```
 
 **V. Datasets (if applicable)**
 
@@ -24,7 +77,21 @@ Dataset is from Kaggle and there is close 1400 images in the dataset.
 
 **VI. Parameters**
 
-We run 20 epochs, learning rate=0.0001, batch size=128, activation= relu and 2 dense layers with different number of parameter. 
+We run 20 epochs, learning rate=0.0001, batch size=128, activation= relu and 2 dense layers with different number of parameter.
+
+```#tensor board
+tb = keras.callbacks.TensorBoard(log_dir=f".\logs\Tensors", histogram_freq=0,write_graph=True, write_images=True)
+
+history = model.fit_generator(train_generator,
+        steps_per_epoch=train_num/batch_size,
+          epochs=20,
+          verbose=1,
+          validation_data=test_generator,
+          validation_steps=validation_num/batch_size,
+        callbacks=[tb])
+
+model.summary()
+``` 
 
 **VII. Evaluation & Discussion**
 
