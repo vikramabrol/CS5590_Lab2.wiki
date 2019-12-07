@@ -13,6 +13,12 @@
 
 [Source_Code,](https://github.com/vikramabrol/CS5590_Lab2/tree/master/Python%20Code/Question_2.py)
 [Screenshots,](https://github.com/vikramabrol/CS5590_Lab2/tree/master/Screenshots/Question_2)
+
+***
+[Question_3](https://github.com/vikramabrol/CS5590_Lab2/wiki/Question_3)
+
+[Source_Code,](https://github.com/vikramabrol/CS5590_Lab2/tree/master/Python%20Code/Question_3.py)
+[Screenshots,](https://github.com/vikramabrol/CS5590_Lab2/tree/master/Screenshots/Question_3)
 ***
 [Question_4](https://github.com/vikramabrol/CS5590_Lab2/wiki/Question_4)
 
@@ -20,7 +26,6 @@
 [Screenshots,](https://github.com/vikramabrol/CS5590_Lab2/tree/master/Screenshots/Question_4)
 [Videos](https://github.com/vikramabrol/CS5590_LAB2/tree/master/Videos)
 ***
-
 [Question_5](https://github.com/vikramabrol/CS5590_Lab2/wiki/Question_5)
 
 [Source_Code,](https://github.com/vikramabrol/CS5590_Lab2/tree/master/Python%20Code/Question_5.py)
