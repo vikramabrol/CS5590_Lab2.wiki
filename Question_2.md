@@ -87,7 +87,16 @@ For the different hyperparameter, which activation= relu, batch size= 5 and opti
 
 **VII. Evaluation & Discussion**
 
-The result has show in tensorboard for the loss and accuracy value. At the same time, the result show that this model has 86% of accuracy. 
+The result has show in tensorboard for the loss and accuracy value. At the same time, the result show that with model 1:
+```
+Accuracy: 90.16%
+Test  loss: 34.42661322531153
+```
+Model 2:
+```
+Accuracy: 52.46%
+Test  loss: 69.27749465723507
+```
 
 **VIII. Conclusion**
 In conclusion, the sigmoid show a better accuracy compare to 
