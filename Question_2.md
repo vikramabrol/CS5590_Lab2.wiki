@@ -16,7 +16,7 @@ In this question, we import the data set into data frame and assign 'Target' as 
 
 Split train and test data with 20% of test data. 
 
-Then created few layers for the model with activation 'sigmoid' and 'softmax'. 
+Then created few layers for the model with activation 'sigmoid' and 'softmax'. At the same time, we also create later with 'relu'. The result is compare between difference hyperparameter. 
 
 **V. Datasets (if applicable)**
 
@@ -32,4 +32,4 @@ In creating the network, there are few layers in the model creation. The learnin
 The result has show in tensorboard for the loss and accuracy value. At the same time, the result show that this model has 86% of accuracy. 
 
 **VIII. Conclusion**
-In conclusion, the 
+In conclusion, the sigmoid show a better accuracy compare to 
