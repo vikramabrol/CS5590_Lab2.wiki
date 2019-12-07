@@ -8,7 +8,7 @@ The objective for this question is to identify the image belongs to it specific 
 
 **III. Approaches/Methods**
 
-We used Keras to process the image and identify the image from the dataset. In this dataset, there are 10 different species of data. The 
+We used Keras to process the image and identify the image from the dataset. In this dataset, there are 10 different species of data. The data will be pre-process with data generator. Then we will look at the accuracy and loss value in tensorboard. 
 
 **IV. Workflow**
 
@@ -31,3 +31,5 @@ Epochs
 In this question, it is a huge image sets to process. It took long time to process and has many pre-processing for the image in order to capture the image clearer. The accuracy level of this classification is 
 
 **VIII. Conclusion**
+
+This question is a big project, it takes a long time to process and with the alternative method to run it, which is Google Colab, the program could not process for the 
