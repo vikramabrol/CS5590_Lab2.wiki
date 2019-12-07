@@ -8,7 +8,7 @@ The objective for this question is to identify the image belongs to it specific 
 
 **III. Approaches/Methods**
 
-We used Keras to process the image and identify the image from the dataset. In this dataset, there are 10 different species of data. The data will be pre-process with data generator. Then we will look at the accuracy and loss value in tensorboard. 
+We used Keras to process the image and identify the image from the dataset. In this dataset, there are 10 different species of data. The data will be pre-process with data generator. Next, will split data into train and test data. We will create few layers in the model and compile it. Then we will look at the accuracy and loss value in tensorboard. 
 
 **IV. Workflow**
 
@@ -24,12 +24,12 @@ Dataset is from Kaggle and there is close 1400 images in the dataset.
 
 **VI. Parameters**
 
-Epochs 
+We run 20 epochs, learning rate=0.0001, batch size=128, activation= relu and 2 dense layers with different number of parameter. 
 
 **VII. Evaluation & Discussion**
 
-In this question, it is a huge image sets to process. It took long time to process and has many pre-processing for the image in order to capture the image clearer. The accuracy level of this classification is 
+In this question, it is a huge image sets to process. It took long time to process and has many pre-processing for the image in order to capture the image clearer. The accuracy level of this classification is **
 
 **VIII. Conclusion**
 
-This question is a big project, it takes a long time to process and with the alternative method to run it, which is Google Colab, the program could not process for the 
+This question is a big project, it takes a long time to process and with the alternative method to run it, which is Google Colab, the program could not process for the dataset, even reduce the size of the image. After searching on web for a week, it still could not find a good way, unless we only using 3 species to do the classification, reduce the number of images in order to do it. However, after running in the local machine, the result has showed the accuracy. **
