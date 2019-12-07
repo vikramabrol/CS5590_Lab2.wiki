@@ -15,8 +15,46 @@ The method we used in this dataset is logistic regression model. We have target 
 In this question, we import the data set into data frame and assign 'Target' as Y variable and the rest as X variable. After that, we check if there is null. Moreover, we normalize the Y variable to conduct a logistic regression. 
 
 Split train and test data with 20% of test data. 
+```
+data = pd.read_csv('heart.csv')
+print(data.describe)
 
+#Clean data
+nulls = pd.DataFrame(data.isnull().sum().sort_values(ascending=False)[:25])
+nulls.columns  = ['Null Count']
+nulls.index.name  = 'Feature'
+print(nulls)
+
+data = data.dropna(axis=0)
+data.hist(figsize = (12, 12))
+plt.show(block=False)
+
+#train data
+x = np.array(data.drop(['target'], 1))
+y = np.array(data['target'])
+
+x_train, x_test, y_train, y_test = sklearn.model_selection.train_test_split(x, y, test_size = 0.2)
+```
 Then created few layers for the model with activation 'sigmoid' and 'softmax'. At the same time, we also create later with 'relu'. The result is compare between difference hyperparameter. 
+```
+#creating network
+model = Sequential()
+model.add(Dense(13, input_dim=13, activation='sigmoid', kernel_initializer='normal'))
+model.add(Dense(13, kernel_initializer='normal', activation='sigmoid'))
+model.add(Dense(2, activation='softmax'))
+
+#compile model
+epochs = 200
+lrate = 0.001
+adam = Adam(lr= lrate)
+model.compile(loss='categorical_crossentropy', optimizer=adam, metrics=['accuracy'])
+print(model.summary())
+
+#tensor board
+tb = keras.callbacks.TensorBoard(log_dir=f".\logs\Tensors", histogram_freq=0,write_graph=True, write_images=True)
+
+history=model.fit(x_train, Ytrain, validation_data=(x_test, Ytest),epochs=200, batch_size=10, verbose = 10, callbacks=[tb])
+```
 
 **V. Datasets (if applicable)**
 
