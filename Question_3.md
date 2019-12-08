@@ -98,9 +98,13 @@ model.summary()
 
 In this question, it is a huge image sets to process. It took long time to process and has many pre-processing for the image in order to capture the image clearer. The accuracy level of this classification is **
 
-[https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Figure_1.png]
+![Accuracy_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Figure_1.png)
+
+![Loss_Comparison](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Figure_2.png)
 
 Confusion matrix also created to show the accuracy in different species.
+
+![Confusion Matrix](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Figure_2.png)
 
 **VIII. Conclusion**
 
