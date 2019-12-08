@@ -106,6 +106,9 @@ Confusion matrix also created to show the accuracy in different species.
 
 ![Confusion Matrix](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/confusion%20matrix.png)
 
+Tensorboard
+
+
 **VIII. Conclusion**
 
 This question is a big project, it takes a long time to process and with the alternative method to run it, which is Google Colab, the program could not process for the dataset, even reduce the size of the image. After searching on web for a week, it still could not find a good way, unless we only using 3 species to do the classification, reduce the number of images in order to do it. However, after running in the local machine, the result has showed the accuracy. 
