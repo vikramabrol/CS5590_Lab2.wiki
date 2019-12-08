@@ -66,7 +66,6 @@ model.add(Dense(2, activation='softmax'))
 #compile model
 epochs = 200
 lrate = 0.001
-adam = Adam(lr= lrate)
 model.compile(loss='categorical_crossentropy', optimizer='sgd', metrics=['accuracy'])
 print(model.summary())
 
@@ -81,13 +80,15 @@ history=model.fit(x_train, Ytrain, validation_data=(x_test, Ytest),epochs=100, b
 Same as question 1.
 
 **VI. Parameters**
+
 In creating the network, there are few layers in the model creation. The learning rate = 0.001, batch size = 10 and optimizer = Adam. We run this with epochs=200
 
-For the different hyperparameter, which activation= relu, batch size= 5 and optimizer= ?. This has show the accuracy with ??
+For the different hyperparameter, which activation= relu, batch size= 5 and optimizer= SGD. The accuracy will show in the result.
 
 **VII. Evaluation & Discussion**
 
-The result has show in tensorboard for the loss and accuracy value. At the same time, the result show that with model 1:
+The result has show in tensorboard for the loss and accuracy value. At the same time, the result show that with:
+Model:
 ```
 Accuracy: 90.16%
 Test  loss: 34.42661322531153
@@ -97,9 +98,11 @@ Model 2:
 Accuracy: 52.46%
 Test  loss: 69.27749465723507
 ```
-![TensorBoard](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_2/Q2_loss.PNG)
-![TensorBoard](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_2/Q2_accuracy.PNG)
+Tensorboard
+![TensorBoard](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_2/Q2_loss.png)
+![TensorBoard](https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_2/Q2_accuracy.png)
 
 
 **VIII. Conclusion**
-In conclusion, the sigmoid show a better accuracy compare to 
+
+In conclusion, model 1 has show a better accuracy compare to model 2. Logistic model is better use sigmoid for the network layer. 
