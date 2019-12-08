@@ -121,4 +121,5 @@ This question is a big project, it takes a long time to process and with the alt
 **Reference**
 
 Class notes
+
 Image data pre-processing- https://keras.io/preprocessing/image/
