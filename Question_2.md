@@ -106,3 +106,6 @@ Tensorboard
 **VIII. Conclusion**
 
 In conclusion, model 1 has show a better accuracy compare to model 2. Logistic model is better use sigmoid for the network layer. 
+
+**Reference*
+Class note
