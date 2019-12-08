@@ -93,9 +93,12 @@ history = model.fit_generator(train_generator,
 model.summary()
 ``` 
 
+
 **VII. Evaluation & Discussion**
 
 In this question, it is a huge image sets to process. It took long time to process and has many pre-processing for the image in order to capture the image clearer. The accuracy level of this classification is **
+
+[https://github.com/vikramabrol/CS5590_Lab2/blob/master/Screenshots/Question_3/Figure_1.png]
 
 Confusion matrix also created to show the accuracy in different species.
 
