@@ -74,6 +74,7 @@ model.compile(Adam(lr=0.0001),loss="categorical_crossentropy", metrics=["accurac
 **V. Datasets (if applicable)**
 
 Dataset is from Kaggle and there is close 1400 images in the dataset. 
+[dataset](https://www.kaggle.com/slothkong/10-monkey-species)
 
 **VI. Parameters**
 
